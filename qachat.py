@@ -8,7 +8,7 @@ import google.generativeai as genai
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
 ## function to load Gemini Pro model and get repsonses
-model=genai.GenerativeModel("gemini-pro") 
+model = genai.GenerativeModel(model_name="gemini-1.5-pro") 
 chat = model.start_chat(history=[])
 def get_gemini_response(question):
     

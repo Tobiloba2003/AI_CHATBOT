@@ -9,6 +9,9 @@ import streamlit as st
 import os
 import pathlib
 import textwrap
+import time
+
+
 
 import google.generativeai as genai
 
@@ -26,7 +29,7 @@ genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 ## Function to load OpenAI model and get respones
 
 def get_gemini_response(question):
-    model = genai.GenerativeModel('gemini-pro')
+    model = genai.GenerativeModel(model_name="gemini-1.5-pro")
     response = model.generate_content(question)
     return response.text
 
@@ -34,7 +37,7 @@ def get_gemini_response(question):
 
 st.set_page_config(page_title="Q&A Demo")
 
-st.header("Gemini Application")
+st.header("T0B1 CHATBOT APPLICATION")
 
 input=st.text_input("Input: ",key="input")
 
@@ -48,3 +51,7 @@ if submit:
     response=get_gemini_response(input)
     st.subheader("The Response is")
     st.write(response)
+
+    
+# for model in genai.list_models():
+#   print(model.name, model.supported_generation_methods)
